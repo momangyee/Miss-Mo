@@ -1,0 +1,211 @@
+rules_version = '2';
+// Prototype rules for a classroom practice game, not an assessment identity system.
+// rooms/{roomId}/attempts/{attemptId} contains immutable completed attempts.
+// roomId: hex UTF-8 of canonical uppercase roomCode (1-32 visible characters).
+// attemptId: UUID string (36); uid: signed-in anonymous device ID (1-128).
+// name: nickname (1-32); nameKey: lowercase nickname (1-64); roomCode: string (1-32).
+// mode: a/b/bs/c; answers: exact per-round map, every value string (0-100).
+// correct/total/accuracy: integers independently checked against the fixed answer key.
+// elapsedMs: integer 1-7200000; createdAt: request-time server timestamp.
+// submissionHash: 64 lowercase hex characters for immutable retry comparison.
+// Read queries: known room subcollection, authenticated, explicit limit <=2000.
+// Leaderboard filters mode; personal history filters nameKey; both order createdAt desc.
+// No emails, passwords, roles, uploads or private pupil profiles are stored here.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() { return request.auth != null; }
+    function validRoomId(roomId) { return roomId.matches('[0-9a-f]{2,256}'); }
+    function isOwner(uid) { return isAuthenticated() && uid == request.auth.uid; }
+    function validLabel(value, max) {
+      return value is string && value.size() >= 1 && value.size() <= max && value == value.trim();
+    }
+    function validAnswer(value) { return value is string && value.size() <= 100; }
+    function validAAnswers(a) {
+      return a is map && a.keys().hasAll(['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10', 'a11', 'a12', 'a13', 'a14', 'a15', 'a16', 'a17', 'a18'])
+        && a.keys().hasOnly(['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10', 'a11', 'a12', 'a13', 'a14', 'a15', 'a16', 'a17', 'a18'])
+        && validAnswer(a.a1)
+        && validAnswer(a.a2)
+        && validAnswer(a.a3)
+        && validAnswer(a.a4)
+        && validAnswer(a.a5)
+        && validAnswer(a.a6)
+        && validAnswer(a.a7)
+        && validAnswer(a.a8)
+        && validAnswer(a.a9)
+        && validAnswer(a.a10)
+        && validAnswer(a.a11)
+        && validAnswer(a.a12)
+        && validAnswer(a.a13)
+        && validAnswer(a.a14)
+        && validAnswer(a.a15)
+        && validAnswer(a.a16)
+        && validAnswer(a.a17)
+        && validAnswer(a.a18);
+    }
+    function scoreA(a) {
+      return (a.a1 == "selfish" ? 1 : 0)
+        + (a.a2 == "wicked" ? 1 : 0)
+        + (a.a3 == "brave" ? 1 : 0)
+        + (a.a4 == "prepare" ? 1 : 0)
+        + (a.a5 == "strange" ? 1 : 0)
+        + (a.a6 == "beginning" ? 1 : 0)
+        + (a.a7 == "perform" ? 1 : 0)
+        + (a.a8 == "festival" ? 1 : 0)
+        + (a.a9 == "starfruit" ? 1 : 0)
+        + (a.a10 == "decorations" ? 1 : 0)
+        + (a.a11 == "lunar" ? 1 : 0)
+        + (a.a12 == "dumplings" ? 1 : 0)
+        + (a.a13 == "packets" ? 1 : 0)
+        + (a.a14 == "special" ? 1 : 0)
+        + (a.a15 == "firework" ? 1 : 0)
+        + (a.a16 == "turnip" ? 1 : 0)
+        + (a.a17 == "parades" ? 1 : 0)
+        + (a.a18 == "riddles" ? 1 : 0);
+    }
+    function validBAnswers(a) {
+      return a is map && a.keys().hasAll(['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9', 'b10', 'b11', 'b12', 'b13', 'b14'])
+        && a.keys().hasOnly(['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9', 'b10', 'b11', 'b12', 'b13', 'b14'])
+        && validAnswer(a.b1)
+        && validAnswer(a.b2)
+        && validAnswer(a.b3)
+        && validAnswer(a.b4)
+        && validAnswer(a.b5)
+        && validAnswer(a.b6)
+        && validAnswer(a.b7)
+        && validAnswer(a.b8)
+        && validAnswer(a.b9)
+        && validAnswer(a.b10)
+        && validAnswer(a.b11)
+        && validAnswer(a.b12)
+        && validAnswer(a.b13)
+        && validAnswer(a.b14);
+    }
+    function scoreB(a) {
+      return (a.b1 == "special" ? 1 : 0)
+        + (a.b2 == "traditional" ? 1 : 0)
+        + (a.b3 == "clean" ? 1 : 0)
+        + (a.b4 == "crowded" ? 1 : 0)
+        + (a.b5 == "fortune" ? 1 : 0)
+        + (a.b6 == "heartwarming" ? 1 : 0)
+        + (a.b7 == "reunion" ? 1 : 0)
+        + (a.b8 == "relatives" ? 1 : 0)
+        + (a.b9 == "dragon" ? 1 : 0)
+        + (a.b10 == "mid-autumn" ? 1 : 0)
+        + (a.b11 == "admire" ? 1 : 0)
+        + (a.b12 == "mooncakes" ? 1 : 0)
+        + (a.b13 == "lanterns" ? 1 : 0)
+        + (a.b14 == "riddles" ? 1 : 0);
+    }
+    function validBSAnswers(a) {
+      return a is map && a.keys().hasAll(['bs1', 'bs2', 'bs3', 'bs4', 'bs5', 'bs6', 'bs7', 'bs8', 'bs9', 'bs10'])
+        && a.keys().hasOnly(['bs1', 'bs2', 'bs3', 'bs4', 'bs5', 'bs6', 'bs7', 'bs8', 'bs9', 'bs10'])
+        && validAnswer(a.bs1)
+        && validAnswer(a.bs2)
+        && validAnswer(a.bs3)
+        && validAnswer(a.bs4)
+        && validAnswer(a.bs5)
+        && validAnswer(a.bs6)
+        && validAnswer(a.bs7)
+        && validAnswer(a.bs8)
+        && validAnswer(a.bs9)
+        && validAnswer(a.bs10);
+    }
+    function scoreBS(a) {
+      return (a.bs1 == "traditional" ? 1 : 0)
+        + (a.bs2 == "crowded" ? 1 : 0)
+        + (a.bs3 == "fortune" ? 1 : 0)
+        + (a.bs4 == "heartwarming" ? 1 : 0)
+        + (a.bs5 == "reunion" ? 1 : 0)
+        + (a.bs6 == "relatives" ? 1 : 0)
+        + (a.bs7 == "dragon" ? 1 : 0)
+        + (a.bs8 == "admire" ? 1 : 0)
+        + (a.bs9 == "mooncakes" ? 1 : 0)
+        + (a.bs10 == "lanterns" ? 1 : 0);
+    }
+    function validCAnswers(a) {
+      return a is map && a.keys().hasAll(['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15', 'c16', 'c17', 'c18', 'c19', 'c20', 'c21', 'c22'])
+        && a.keys().hasOnly(['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15', 'c16', 'c17', 'c18', 'c19', 'c20', 'c21', 'c22'])
+        && validAnswer(a.c1)
+        && validAnswer(a.c2)
+        && validAnswer(a.c3)
+        && validAnswer(a.c4)
+        && validAnswer(a.c5)
+        && validAnswer(a.c6)
+        && validAnswer(a.c7)
+        && validAnswer(a.c8)
+        && validAnswer(a.c9)
+        && validAnswer(a.c10)
+        && validAnswer(a.c11)
+        && validAnswer(a.c12)
+        && validAnswer(a.c13)
+        && validAnswer(a.c14)
+        && validAnswer(a.c15)
+        && validAnswer(a.c16)
+        && validAnswer(a.c17)
+        && validAnswer(a.c18)
+        && validAnswer(a.c19)
+        && validAnswer(a.c20)
+        && validAnswer(a.c21)
+        && validAnswer(a.c22);
+    }
+    function scoreC(a) {
+      return (a.c1 == "wizard" ? 1 : 0)
+        + (a.c2 == "agrees" ? 1 : 0)
+        + (a.c3 == "cunning" ? 1 : 0)
+        + (a.c4 == "witch" ? 1 : 0)
+        + (a.c5 == "first" ? 1 : 0)
+        + (a.c6 == "wonderful" ? 1 : 0)
+        + (a.c7 == "turkey" ? 1 : 0)
+        + (a.c8 == "beloved" ? 1 : 0)
+        + (a.c9 == "family" ? 1 : 0)
+        + (a.c10 == "christmas" ? 1 : 0)
+        + (a.c11 == "eve" ? 1 : 0)
+        + (a.c12 == "classmate" ? 1 : 0)
+        + (a.c13 == "fourteen-year-old" ? 1 : 0)
+        + (a.c14 == "wise" ? 1 : 0)
+        + (a.c15 == "dishonest" ? 1 : 0)
+        + (a.c16 == "join" ? 1 : 0)
+        + (a.c17 == "christmas" ? 1 : 0)
+        + (a.c18 == "worship" ? 1 : 0)
+        + (a.c19 == "christmas" ? 1 : 0)
+        + (a.c20 == "carols" ? 1 : 0)
+        + (a.c21 == "church" ? 1 : 0)
+        + (a.c22 == "tonight" ? 1 : 0);
+    }
+    function validRound(d) {
+      return (d.mode == 'a' && d.total == 18 && validAAnswers(d.answers) && d.correct == scoreA(d.answers))
+        || (d.mode == 'b' && d.total == 14 && validBAnswers(d.answers) && d.correct == scoreB(d.answers))
+        || (d.mode == 'bs' && d.total == 10 && validBSAnswers(d.answers) && d.correct == scoreBS(d.answers))
+        || (d.mode == 'c' && d.total == 22 && validCAnswers(d.answers) && d.correct == scoreC(d.answers));
+    }
+    function isValidAttempt(d, roomId, attemptId) {
+      return d.keys().hasAll(['attemptId', 'uid', 'roomCode', 'name', 'nameKey', 'mode', 'answers', 'correct', 'total', 'accuracy', 'elapsedMs', 'createdAt', 'submissionHash'])
+        && d.keys().hasOnly(['attemptId', 'uid', 'roomCode', 'name', 'nameKey', 'mode', 'answers', 'correct', 'total', 'accuracy', 'elapsedMs', 'createdAt', 'submissionHash'])
+        && validLabel(d.attemptId, 36) && d.attemptId == attemptId
+        && d.attemptId.matches('[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+        && validLabel(d.uid, 128) && isOwner(d.uid)
+        && validLabel(d.roomCode, 32) && d.roomCode == d.roomCode.upper()
+        && roomId == d.roomCode.toUtf8().toHexString().lower()
+        && validLabel(d.name, 32) && validLabel(d.nameKey, 64) && d.nameKey == d.name.lower()
+        && d.mode is string && d.mode in ['a', 'b', 'bs', 'c']
+        && d.correct is int && d.correct >= 0 && d.correct <= 22
+        && d.total is int && d.total >= 10 && d.total <= 22
+        && d.accuracy is int && d.accuracy >= 0 && d.accuracy <= 100
+        && d.elapsedMs is int && d.elapsedMs >= 1 && d.elapsedMs <= 7200000
+        && d.createdAt is timestamp && d.createdAt == request.time
+        && d.submissionHash is string && d.submissionHash.matches('[0-9a-f]{64}')
+        && validRound(d)
+        && d.accuracy == math.round(d.correct * 100.0 / d.total);
+    }
+    match /rooms/{roomId}/attempts/{attemptId} {
+      allow get: if isAuthenticated() && validRoomId(roomId);
+      allow list: if isAuthenticated() && validRoomId(roomId)
+        && request.query.limit != null && request.query.limit <= 2000;
+      allow create: if isAuthenticated() && validRoomId(roomId)
+        && isValidAttempt(request.resource.data, roomId, attemptId);
+      // A retry reads the original document; nobody may rewrite a completed result.
+      allow update, delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

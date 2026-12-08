@@ -1,0 +1,9 @@
+node_modules/
+dist/
+publish/
+.firebase/
+.runtime/
+*-debug.log
+*.local
+.env*
+

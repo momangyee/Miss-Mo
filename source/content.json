@@ -1,0 +1,428 @@
+{
+  "title": "Primary 6 · Dictation 3",
+  "a": [
+    {
+      "id": "a1",
+      "answer": "selfish",
+      "parts": [
+        "greedy and ",
+        ""
+      ],
+      "phrase": "greedy and selfish"
+    },
+    {
+      "id": "a2",
+      "answer": "wicked",
+      "parts": [
+        "cruel and ",
+        ""
+      ],
+      "phrase": "cruel and wicked"
+    },
+    {
+      "id": "a3",
+      "answer": "brave",
+      "parts": [
+        "",
+        " but silly"
+      ],
+      "phrase": "brave but silly"
+    },
+    {
+      "id": "a4",
+      "answer": "prepare",
+      "parts": [
+        "",
+        " a big feast"
+      ],
+      "phrase": "prepare a big feast"
+    },
+    {
+      "id": "a5",
+      "answer": "strange",
+      "parts": [
+        "in a ",
+        " place"
+      ],
+      "phrase": "in a strange place"
+    },
+    {
+      "id": "a6",
+      "answer": "beginning",
+      "parts": [
+        "at the ",
+        " of the story"
+      ],
+      "phrase": "at the beginning of the story"
+    },
+    {
+      "id": "a7",
+      "answer": "perform",
+      "parts": [
+        "",
+        " the lion dance"
+      ],
+      "phrase": "perform the lion dance"
+    },
+    {
+      "id": "a8",
+      "answer": "festival",
+      "parts": [
+        "a great ",
+        ""
+      ],
+      "phrase": "a great festival"
+    },
+    {
+      "id": "a9",
+      "answer": "starfruit",
+      "parts": [
+        "eat ",
+        ""
+      ],
+      "phrase": "eat starfruit"
+    },
+    {
+      "id": "a10",
+      "answer": "decorations",
+      "parts": [
+        "Christmas ",
+        ""
+      ],
+      "phrase": "Christmas decorations"
+    },
+    {
+      "id": "a11",
+      "answer": "Lunar",
+      "parts": [
+        "",
+        " New Year"
+      ],
+      "phrase": "Lunar New Year"
+    },
+    {
+      "id": "a12",
+      "answer": "dumplings",
+      "parts": [
+        "eat rice ",
+        ""
+      ],
+      "phrase": "eat rice dumplings"
+    },
+    {
+      "id": "a13",
+      "answer": "packets",
+      "parts": [
+        "get red ",
+        ""
+      ],
+      "phrase": "get red packets"
+    },
+    {
+      "id": "a14",
+      "answer": "special",
+      "parts": [
+        "eat ",
+        " food"
+      ],
+      "phrase": "eat special food"
+    },
+    {
+      "id": "a15",
+      "answer": "firework",
+      "parts": [
+        "watch ",
+        " displays"
+      ],
+      "phrase": "watch firework displays"
+    },
+    {
+      "id": "a16",
+      "answer": "turnip",
+      "parts": [
+        "eat ",
+        " cakes"
+      ],
+      "phrase": "eat turnip cakes"
+    },
+    {
+      "id": "a17",
+      "answer": "parades",
+      "parts": [
+        "watch ",
+        ""
+      ],
+      "phrase": "watch parades"
+    },
+    {
+      "id": "a18",
+      "answer": "riddles",
+      "parts": [
+        "tie ",
+        " to lanterns"
+      ],
+      "phrase": "tie riddles to lanterns"
+    }
+  ],
+  "b": {
+    "title": "Festivals",
+    "paragraphs": [
+      "Chinese New Year is a {{b1}} {{b2}} festival. Before it, people {{b3}} their homes to welcome good luck. On Chinese New Year’s Eve, people visit {{b4}} flower markets for good {{b5}}. Families gather for a {{b6}} {{b7}} dinner together. During the joyful holiday, people visit their {{b8}} and watch lion and {{b9}} dances.",
+      "For {{b10}} Festival, people {{b11}} the bright full moon and eat delicious {{b12}} together. Children play with colorful {{b13}} and guess {{b14}} in the park."
+    ],
+    "gaps": [
+      {
+        "id": "b1",
+        "answer": "special"
+      },
+      {
+        "id": "b2",
+        "answer": "traditional"
+      },
+      {
+        "id": "b3",
+        "answer": "clean"
+      },
+      {
+        "id": "b4",
+        "answer": "crowded"
+      },
+      {
+        "id": "b5",
+        "answer": "fortune"
+      },
+      {
+        "id": "b6",
+        "answer": "heartwarming"
+      },
+      {
+        "id": "b7",
+        "answer": "reunion"
+      },
+      {
+        "id": "b8",
+        "answer": "relatives"
+      },
+      {
+        "id": "b9",
+        "answer": "dragon"
+      },
+      {
+        "id": "b10",
+        "answer": "Mid-Autumn"
+      },
+      {
+        "id": "b11",
+        "answer": "admire"
+      },
+      {
+        "id": "b12",
+        "answer": "mooncakes"
+      },
+      {
+        "id": "b13",
+        "answer": "lanterns"
+      },
+      {
+        "id": "b14",
+        "answer": "riddles"
+      }
+    ]
+  },
+  "bs": [
+    {
+      "id": "bs1",
+      "answer": "traditional",
+      "parts": [
+        "Chinese New Year is a special ",
+        " festival."
+      ],
+      "sentence": "Chinese New Year is a special traditional festival."
+    },
+    {
+      "id": "bs2",
+      "answer": "crowded",
+      "parts": [
+        "On Chinese New Year’s Eve, many people visit ",
+        " flower markets to buy beautiful plants that bring good fortune."
+      ],
+      "sentence": "On Chinese New Year’s Eve, many people visit crowded flower markets to buy beautiful plants that bring good fortune."
+    },
+    {
+      "id": "bs3",
+      "answer": "fortune",
+      "parts": [
+        "On Chinese New Year’s Eve, many people visit crowded flower markets to buy beautiful plants that bring good ",
+        "."
+      ],
+      "sentence": "On Chinese New Year’s Eve, many people visit crowded flower markets to buy beautiful plants that bring good fortune."
+    },
+    {
+      "id": "bs4",
+      "answer": "heartwarming",
+      "parts": [
+        "Families gather for a ",
+        " reunion dinner to celebrate together."
+      ],
+      "sentence": "Families gather for a heartwarming reunion dinner to celebrate together."
+    },
+    {
+      "id": "bs5",
+      "answer": "reunion",
+      "parts": [
+        "Families gather for a heartwarming ",
+        " dinner to celebrate together."
+      ],
+      "sentence": "Families gather for a heartwarming reunion dinner to celebrate together."
+    },
+    {
+      "id": "bs6",
+      "answer": "relatives",
+      "parts": [
+        "During the joyful holiday, people visit their ",
+        ", children receive red packets, and everyone watches lively lion and dragon dances."
+      ],
+      "sentence": "During the joyful holiday, people visit their relatives, children receive red packets, and everyone watches lively lion and dragon dances."
+    },
+    {
+      "id": "bs7",
+      "answer": "dragon",
+      "parts": [
+        "During the joyful holiday, people visit their relatives, children receive red packets, and everyone watches lively lion and ",
+        " dances."
+      ],
+      "sentence": "During the joyful holiday, people visit their relatives, children receive red packets, and everyone watches lively lion and dragon dances."
+    },
+    {
+      "id": "bs8",
+      "answer": "admire",
+      "parts": [
+        "Afterwards, people gather outdoors to ",
+        " the bright full moon while eating delicious mooncakes together."
+      ],
+      "sentence": "Afterwards, people gather outdoors to admire the bright full moon while eating delicious mooncakes together."
+    },
+    {
+      "id": "bs9",
+      "answer": "mooncakes",
+      "parts": [
+        "Afterwards, people gather outdoors to admire the bright full moon while eating delicious ",
+        " together."
+      ],
+      "sentence": "Afterwards, people gather outdoors to admire the bright full moon while eating delicious mooncakes together."
+    },
+    {
+      "id": "bs10",
+      "answer": "lanterns",
+      "parts": [
+        "Children play happily with colorful ",
+        " in the park, and people enjoy guessing fun lantern riddles tied to the decorations."
+      ],
+      "sentence": "Children play happily with colorful lanterns in the park, and people enjoy guessing fun lantern riddles tied to the decorations."
+    }
+  ],
+  "c": {
+    "title": "Story and celebration",
+    "paragraphs": [
+      "The {{c1}} {{c2}} to help them but they must kill the {{c3}} {{c4}} {{c5}}.",
+      "It is {{c6}} to enjoy {{c7}} with our {{c8}} {{c9}} on {{c10}} {{c11}}.",
+      "Our new {{c12}} is a {{c13}} boy. He is {{c14}} but {{c15}}.",
+      "We will {{c16}} the {{c17}} {{c18}} and sing {{c19}} {{c20}} at our {{c21}} {{c22}}."
+    ],
+    "gaps": [
+      {
+        "id": "c1",
+        "answer": "wizard"
+      },
+      {
+        "id": "c2",
+        "answer": "agrees"
+      },
+      {
+        "id": "c3",
+        "answer": "cunning"
+      },
+      {
+        "id": "c4",
+        "answer": "witch"
+      },
+      {
+        "id": "c5",
+        "answer": "first"
+      },
+      {
+        "id": "c6",
+        "answer": "wonderful"
+      },
+      {
+        "id": "c7",
+        "answer": "Turkey"
+      },
+      {
+        "id": "c8",
+        "answer": "beloved"
+      },
+      {
+        "id": "c9",
+        "answer": "family"
+      },
+      {
+        "id": "c10",
+        "answer": "Christmas"
+      },
+      {
+        "id": "c11",
+        "answer": "Eve"
+      },
+      {
+        "id": "c12",
+        "answer": "classmate"
+      },
+      {
+        "id": "c13",
+        "answer": "fourteen-year-old"
+      },
+      {
+        "id": "c14",
+        "answer": "wise"
+      },
+      {
+        "id": "c15",
+        "answer": "dishonest"
+      },
+      {
+        "id": "c16",
+        "answer": "join"
+      },
+      {
+        "id": "c17",
+        "answer": "Christmas"
+      },
+      {
+        "id": "c18",
+        "answer": "worship"
+      },
+      {
+        "id": "c19",
+        "answer": "Christmas"
+      },
+      {
+        "id": "c20",
+        "answer": "carols"
+      },
+      {
+        "id": "c21",
+        "answer": "church"
+      },
+      {
+        "id": "c22",
+        "answer": "tonight"
+      }
+    ]
+  },
+  "notes": [
+    "Part B and Part C fill-in documents each repeat the same exercise twice; the game includes one copy.",
+    "Part B b3 uses clean. The source full passage says thoroughly clean and decorate their homes, so decorate could also fit the adapted worksheet sentence; the drag bank supplies clean only.",
+    "Source spelling and capitalization are retained, including colorful, Turkey, Lunar and fourteen-year-old."
+  ]
+}
